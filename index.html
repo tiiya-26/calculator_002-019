@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Princess Ultra Calculator 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #ffb6e6, #ff69b4, #ffc0cb, #ff1493);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* กล่องหลัก */
+.card {
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.2);
+    padding: 40px;
+    border-radius: 30px;
+    width: 360px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(255, 20, 147, 0.6);
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+/* จอเครื่องคิดเลข */
+.display {
+    background: linear-gradient(145deg, #111, #222);
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 
+        inset 0 0 10px #000,
+        0 0 20px rgba(255, 20, 147, 0.7);
+    position: relative;
+    overflow: hidden;
+}
+
+.display::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.2),
+        transparent
+    );
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.display-top {
+    font-size: 12px;
+    color: hotpink;
+    text-align: right;
+}
+
+.display-main {
+    font-size: 35px;
+    font-weight: bold;
+    color: #ff69b4;
+    text-align: right;
+    text-shadow: 
+        0 0 5px #ff69b4,
+        0 0 10px #ff1493,
+        0 0 20px #ff1493;
+}
+
+/* อินพุต */
+input, select {
+    width: 85%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 15px;
+    border: none;
+    text-align: center;
+    outline: none;
+}
+
+/* ปุ่ม */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff1493;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 5px;
+}
+
+button:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 20px white;
+}
+
+/* กลิตเตอร์ */
+.sparkle {
+    position: absolute;
+    font-size: 20px;
+    animation: sparkleMove 4s linear infinite;
+}
+
+@keyframes sparkleMove {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* ดอกไม้ร่วง */
+.flower {
+    position: absolute;
+    font-size: 24px;
+    animation: fall 8s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>👑 Princess Calculator 💖</h2>
+
+    <div class="display">
+        <div class="display-top">Ultra Pink Mode ✨</div>
+        <div class="display-main" id="result">0</div>
+    </div>
+
+    <input type="number" id="num1" placeholder="เลขที่ 1">
+
+    <select id="operator">
+        <option value="+">➕ บวก</option>
+        <option value="-">➖ ลบ</option>
+        <option value="*">✖ คูณ</option>
+        <option value="/">➗ หาร</option>
+    </select>
+
+    <input type="number" id="num2" placeholder="เลขที่ 2">
+
+    <br>
+    <button onclick="calculate()">คำนวณ ✨</button>
+    <button onclick="clearAll()">ล้าง 🧼</button>
+</div>
+
+<script>
+function calculate() {
+    let n1 = Number(document.getElementById("num1").value);
+    let n2 = Number(document.getElementById("num2").value);
+    let op = document.getElementById("operator").value;
+    let result;
+
+    if (op === "+") result = n1 + n2;
+    else if (op === "-") result = n1 - n2;
+    else if (op === "*") result = n1 * n2;
+    else if (op === "/") {
+        if (n2 === 0) {
+            document.getElementById("result").innerText = "❌";
+            return;
+        }
+        result = n1 / n2;
+    }
+
+    document.getElementById("result").innerText = result;
+
+    let audio = new Audio("https://www.soundjay.com/buttons/sounds/button-3.mp3");
+    audio.play();
+}
+
+function clearAll() {
+    document.getElementById("num1").value = "";
+    document.getElementById("num2").value = "";
+    document.getElementById("result").innerText = "0";
+}
+
+/* กลิตเตอร์ */
+setInterval(() => {
+    let sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.innerText = "✨";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 4000);
+}, 300);
+
+/* ดอกไม้ร่วง */
+setInterval(() => {
+    let flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerText = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.fontSize = Math.random() * 20 + 20 + "px";
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 8000);
+}, 800);
+
+</script>
+
+</body>
+</html>
